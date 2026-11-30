@@ -2,7 +2,7 @@
 
 # 🔢 Asal Sayılar
 
-**Asal sayıları durmadan bulan Python programı**
+**Asal sayıları durmadan bulan iki Python programı**
 
 ![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Yapan](https://img.shields.io/badge/yapan-Xir-8A2BE2?style=for-the-badge)
@@ -13,14 +13,38 @@
 
 ## ✨ Özellikler
 
-- ➗ **Asallarla bölme:** Sayıyı yalnızca bulunan asallara böler.
+- ➗ **Asallarla bölme:** Sayılar yalnızca bulunan asallara bölünür.
+- ⚡ **Hızlandırılmış sürüm:** Yalnızca kareköke kadar olan asallarla bölme yapar.
 - ♾️ **Sürekli arama:** Sen durdurana kadar asal sayı bulur.
 - 📝 **Büyüyen liste:** Her yeni asal listeye eklenir ve yazdırılır.
 
+## 📁 Dosyalar
+
+| Dosya | Yöntem | Gereksinim |
+|---|---|---|
+| `asalsayilar.py` | Bulunan tüm asallara böler | Python 3 |
+| `asalsayilar-hizlandirilmis.py` | Kareköke kadar olan asallara böler | Python 3, `karekok` |
+
+## 📦 Gereksinimler
+
+Yalnızca hızlandırılmış sürüm için:
+
+```bash
+pip install karekok
+```
+
 ## 🚀 Kullanım
+
+Normal sürüm:
 
 ```bash
 python asalsayilar.py
+```
+
+Hızlandırılmış sürüm:
+
+```bash
+python asalsayilar-hizlandirilmis.py
 ```
 
 Durdurmak için `CTRL+C`.
@@ -38,11 +62,22 @@ Durdurmak için `CTRL+C`.
 
 ## ⚙️ Nasıl çalışır?
 
-| Adım | Yapılan iş |
-|:---:|---|
-| 1️⃣ | Liste `2, 3, 5, 7` ile başlar, arama `8`’den ilerler |
-| 2️⃣ | Sayı, listedeki asalların hiçbirine tam bölünmüyorsa asaldır |
-| 3️⃣ | Asal listeye eklenir ve yazdırılır |
+| Adım | Normal | Hızlandırılmış |
+|:---:|---|---|
+| 1️⃣ | Liste `2, 3, 5, 7` ile başlar | Aynı |
+| 2️⃣ | `8`’den itibaren sayılar denenir | Sayının karekökü de hesaplanır |
+| 3️⃣ | Tüm asallarla bölme denenir | Kareköke eşit ya da küçük asallarla bölme denenir |
+| 4️⃣ | Hiçbirine tam bölünmeyen sayı listeye eklenir ve yazdırılır | Aynı |
+
+## √ Karekök Kuralı
+
+> Her bileşik sayının, kareköküne eşit ya da ondan küçük en az bir asal böleni vardır.
+
+**Neden?** `n = a × b` olsun. `a` ve `b`'nin ikisi de `√n`'den büyük olsaydı çarpımları `n`'den büyük olurdu. Demek ki en az biri `√n`'e eşit ya da ondan küçüktür.
+
+**Örnek:** `√91 ≈ 9,54` olduğundan `2, 3, 5, 7` ile denemek yeter. `91 = 7 × 13` olduğu için asal değildir.
+
+Hızlandırılmış sürüm bu kuralı kullanır: karekökten büyük asalları denemez.
 
 ## 🤝 Katkı
 
